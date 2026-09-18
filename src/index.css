@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "DM Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
 
   --color-bg: var(--bg);
   --color-elevated: var(--bg-elevated);
@@ -15,41 +15,34 @@
   --color-ink-faint: var(--text-faint);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
-  --color-violet: var(--accent-violet);
-  --color-cyan: var(--accent-cyan);
 }
 
 :root {
-  --bg: #0a0e14;
-  --bg-elevated: #10151d;
-  --bg-elevated-2: #161c26;
-  --border: #212836;
-  --border-strong: #2c3546;
-  --text: #edeff2;
-  --text-muted: #9aa4b2;
-  --text-faint: #626c7a;
-  --accent: #4c8dff;
-  --accent-strong: #6ea1ff;
-  --accent-violet: #8b7cf6;
-  --accent-cyan: #38d9c4;
-  --accent-contrast: #06101f;
-  --shadow-color: 220 60% 2%;
+  --bg: #0e0e0c;
+  --bg-elevated: #161613;
+  --bg-elevated-2: #1e1d19;
+  --border: #2c2b26;
+  --border-strong: #3f3d36;
+  --text: #eceae4;
+  --text-muted: #9a978e;
+  --text-faint: #6a675f;
+  --accent: #c45c26;
+  --accent-strong: #d56b32;
+  --accent-contrast: #fffaf4;
 }
 
 :root[data-theme="light"] {
-  --bg: #f3f5f8;
-  --bg-elevated: #ffffff;
-  --bg-elevated-2: #eceff3;
-  --border: #dfe3e9;
-  --border-strong: #c9cfd9;
-  --text: #10141d;
-  --text-muted: #4d5764;
-  --text-faint: #838d99;
-  --accent: #2f5fe0;
-  --accent-strong: #1f4bc4;
-  --accent-violet: #6b46e5;
-  --accent-cyan: #067a6c;
-  --accent-contrast: #ffffff;
+  --bg: #f3efe6;
+  --bg-elevated: #faf7f0;
+  --bg-elevated-2: #e7e1d4;
+  --border: #d8d1c3;
+  --border-strong: #c4bbab;
+  --text: #161512;
+  --text-muted: #5c5850;
+  --text-faint: #8a857b;
+  --accent: #b34d1c;
+  --accent-strong: #9a4016;
+  --accent-contrast: #fffaf4;
 }
 
 * {
@@ -64,7 +57,9 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font-optical-sizing: auto;
+  letter-spacing: -0.011em;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -86,17 +81,15 @@ body {
   color: var(--accent-contrast);
 }
 
-/* scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-faint);
@@ -108,26 +101,69 @@ body {
 .focus-ring:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.dot-grid {
-  background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-
-.text-balance {
-  text-wrap: balance;
 }
 
 .container-page {
-  max-width: 1180px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 1.25rem;
+}
+
+.container-wide {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
 @media (min-width: 768px) {
-  .container-page {
+  .container-page,
+  .container-wide {
     padding-inline: 2.5rem;
   }
+}
+
+.hairline {
+  height: 1px;
+  background: var(--border);
+}
+
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.28s ease, color 0.2s ease;
+}
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1px;
+}
+
+.arrow-swap .arrow-default {
+  display: inline;
+}
+.arrow-swap .arrow-hover {
+  display: none;
+}
+.arrow-swap:hover .arrow-default,
+.arrow-swap:focus-visible .arrow-default {
+  display: none;
+}
+.arrow-swap:hover .arrow-hover,
+.arrow-swap:focus-visible .arrow-hover {
+  display: inline;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -40px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+.skip-link:focus {
+  top: 1rem;
 }

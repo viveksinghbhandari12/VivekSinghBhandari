@@ -1,14 +1,14 @@
 export const certificates = [
   {
-    id: "java script",
-    title: "java script",
-    issuer: "(Coursera)",
+    id: "javascript",
+    title: "JavaScript",
+    issuer: "Coursera",
     date: "2025",
     credentialId: "",
     url: "",
   },
   {
-    id: "front-end Development ",
+    id: "front-end-development",
     title: "Front-end Development",
     issuer: "Coursera",
     date: "2024",
@@ -16,7 +16,7 @@ export const certificates = [
     url: "",
   },
   {
-    id: "Mongo DB",
+    id: "mongodb",
     title: "NoSQL for Data Science",
     issuer: "Coursera",
     date: "2026",

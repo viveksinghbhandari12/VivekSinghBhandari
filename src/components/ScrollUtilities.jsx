@@ -9,7 +9,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent"
+      className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-accent"
     />
   );
 }
@@ -28,14 +28,14 @@ export function BackToTop() {
     <AnimatePresence>
       {visible && (
         <motion.button
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 12 }}
+          exit={{ opacity: 0, y: 8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="focus-ring fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-edge-strong bg-elevated text-ink shadow-lg backdrop-blur transition-colors hover:border-accent hover:text-accent"
+          className="focus-ring fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center border border-edge bg-bg text-ink hover:border-ink"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={16} />
         </motion.button>
       )}
     </AnimatePresence>

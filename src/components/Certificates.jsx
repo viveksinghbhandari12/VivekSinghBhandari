@@ -1,41 +1,57 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, ExternalLink, X } from "lucide-react";
+import { X } from "lucide-react";
 import { certificates } from "../data/certificates";
 import Reveal from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
+import TextLink from "./ui/TextLink";
 
 export default function Certificates() {
   const [active, setActive] = useState(null);
 
   return (
-    <section id="certificates" className="py-24 md:py-32">
-      <div className="container-page">
+    <section id="certificates" className="border-t border-edge py-24 md:py-32">
+      <div className="container-wide">
         <SectionHeading
-          title="Certificates"
-          description="Courses and credentials that back up the skills above."
+          index="05"
+          kicker="Notes"
+          title={
+            <>
+              Study,
+              <br />
+              <span className="italic">credentials.</span>
+            </>
+          }
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul>
           {certificates.map((cert, i) => (
             <Reveal
               key={cert.id}
-              delay={i * 0.06}
-              className="flex flex-col rounded-xl border border-edge bg-elevated p-6"
+              as="li"
+              delay={i * 0.04}
+              className="grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 border-t border-edge py-6 md:grid-cols-[4rem_1fr_10rem_auto]"
             >
-              <Award size={20} className="text-violet" strokeWidth={1.75} />
-              <h3 className="mt-4 font-display text-base text-ink">{cert.title}</h3>
-              <p className="mt-1 text-sm text-ink-muted">{cert.issuer}</p>
-              <p className="mt-1 text-xs text-ink-faint">{cert.date}</p>
+              <span className="font-mono text-[11px] text-ink-faint">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-display text-2xl text-ink">{cert.title}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{cert.issuer}</p>
+              </div>
+              <p className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint md:block">
+                {cert.date}
+              </p>
               <button
+                type="button"
                 onClick={() => setActive(cert)}
-                className="focus-ring mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+                className="focus-ring link-line font-mono text-[11px] uppercase tracking-[0.16em] text-ink"
               >
-                View certificate <ExternalLink size={13} />
+                View
               </button>
             </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
 
       <AnimatePresence>
@@ -46,20 +62,19 @@ export default function Certificates() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <motion.div
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            <button
+              type="button"
+              className="absolute inset-0 bg-black/55"
+              aria-label="Close certificate"
               onClick={() => setActive(null)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
             />
             <motion.div
               role="dialog"
               aria-modal="true"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 w-full max-w-lg rounded-2xl border border-edge-strong bg-elevated p-8"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              className="relative z-10 w-full max-w-lg border border-edge bg-bg p-8"
             >
               <button
                 onClick={() => setActive(null)}
@@ -68,30 +83,18 @@ export default function Certificates() {
               >
                 <X size={18} />
               </button>
-              <Award size={22} className="text-violet" strokeWidth={1.75} />
-              <h3 className="mt-4 font-display text-xl text-ink">{active.title}</h3>
-              <p className="mt-2 text-sm text-ink-muted">
-                {active.issuer} — {active.date}
-              </p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint">{active.date}</p>
+              <h3 className="mt-3 font-display text-3xl text-ink">{active.title}</h3>
+              <p className="mt-2 text-sm text-ink-muted">{active.issuer}</p>
               {active.credentialId && (
-                <p className="mt-1 font-mono text-xs text-ink-faint">
-                  Credential ID: {active.credentialId}
-                </p>
+                <p className="mt-3 font-mono text-xs text-ink-faint">ID {active.credentialId}</p>
               )}
               {active.url ? (
-                <a
-                  href={active.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-white hover:bg-accent-strong"
-                >
-                  Open certificate <ExternalLink size={14} />
-                </a>
+                <div className="mt-8">
+                  <TextLink href={active.url}>Open certificate</TextLink>
+                </div>
               ) : (
-                <p className="mt-6 text-sm text-ink-faint">
-                  Certificate link not added yet — set the `url` field in{" "}
-                  <code className="font-mono">src/data/certificates.js</code>.
-                </p>
+                <p className="mt-8 text-sm text-ink-faint">Certificate URL not added yet.</p>
               )}
             </motion.div>
           </motion.div>

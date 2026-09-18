@@ -1,44 +1,45 @@
 import { skillGroups } from "../data/skills";
 import Reveal from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
-import TechIcon from "./ui/TechIcon";
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32">
-      <div className="container-page">
+    <section id="skills" className="border-t border-edge py-24 md:py-32">
+      <div className="container-wide">
         <SectionHeading
-          title="Skills"
-          description="Tools and technologies I use to take a project from idea to something shipped."
+          index="03"
+          kicker="Capabilities"
+          title={
+            <>
+              Tools I actually
+              <br />
+              <span className="italic">ship with.</span>
+            </>
+          }
+          description="Not a badge wall — the stack behind Break&Drip, SmartDOC, and HireCraft."
         />
 
-        <div className="space-y-14">
-          {skillGroups.map((group) => (
-            <div key={group.id}>
-              <Reveal className="mb-5 font-mono text-xs text-ink-faint">
-                {group.title}
-              </Reveal>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {group.skills.map((skill, i) => (
-                  <Reveal
-                    key={skill.name}
-                    delay={i * 0.04}
-                    className="group rounded-xl border border-edge bg-elevated p-4 transition-all hover:-translate-y-0.5 hover:border-accent/50"
-                  >
-                    <TechIcon
-                      name={skill.icon}
-                      className="h-5 w-5 text-ink-muted transition-colors group-hover:text-accent"
-                    />
-                    <p className="mt-3 text-sm font-medium text-ink">{skill.name}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-faint">
-                      {skill.description}
-                    </p>
-                  </Reveal>
-                ))}
+        <ul>
+          {skillGroups.map((group, i) => (
+            <Reveal key={group.id} as="li" delay={i * 0.04} className="border-t border-edge py-8 md:py-10">
+              <div className="grid gap-4 md:grid-cols-[200px_1fr] md:items-baseline">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
+                  {group.title}
+                </h3>
+                <p className="font-display text-2xl leading-snug text-ink md:text-[1.75rem]">
+                  {group.skills.map((skill, idx) => (
+                    <span key={skill.name}>
+                      {skill.name}
+                      {idx < group.skills.length - 1 ? (
+                        <span className="mx-2 text-ink-faint">·</span>
+                      ) : null}
+                    </span>
+                  ))}
+                </p>
               </div>
-            </div>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

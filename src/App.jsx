@@ -18,13 +18,16 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-bg text-ink">
+      <a href="#projects" className="skip-link">
+        Skip to work
+      </a>
       <ScrollProgress />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Experience />
         <LeetCode />
         <Certificates />

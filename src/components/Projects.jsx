@@ -1,36 +1,38 @@
 import { useState } from "react";
 import { projects } from "../data/projects";
 import SectionHeading from "./ui/SectionHeading";
-import FeaturedProject from "./FeaturedProject";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 
 export default function Projects() {
   const [active, setActive] = useState(null);
-  const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-24 md:py-32">
-      <div className="container-page">
+    <section id="projects" className="border-t border-edge py-24 md:py-32">
+      <div className="container-wide">
         <SectionHeading
-          title="Projects"
-          description="A few things I've built end to end — from the database schema up to the UI."
+          index="01"
+          kicker="Selected work"
+          title={
+            <>
+              Things I actually
+              <br />
+              <span className="italic">built.</span>
+            </>
+          }
+          description="Full-stack products — interface, API, database, and the messy parts in between."
         />
 
-        <div className="space-y-6">
-          {featured && <FeaturedProject project={featured} onOpen={setActive} />}
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((project, i) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpen={setActive}
-                delay={i * 0.06}
-              />
-            ))}
-          </div>
+        <div>
+          {projects.map((project, i) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={String(i + 1).padStart(2, "0")}
+              variant={i === 0 ? "featured" : i % 2 === 0 ? "image-left" : "image-right"}
+              onOpen={setActive}
+            />
+          ))}
         </div>
       </div>
 

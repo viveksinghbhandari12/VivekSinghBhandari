@@ -44,7 +44,7 @@ export async function fetchGitHubRepos(username, { perPage = 12 } = {}) {
 export const githubFallback = {
   profile: {
     login: "viveksinghbhandari12",
-    name: "Vivek Bhandari",
+    name: "Vivek Singh Bhandari",
     bio: "Full-stack developer. React, Node.js, MySQL. Practicing DSA daily.",
     followers: 0,
     following: 0,

@@ -9,7 +9,6 @@ import {
   Home,
   Mail,
   Moon,
-  Sparkles,
   User,
 } from "lucide-react";
 import { portfolio } from "../data/portfolio";
@@ -22,10 +21,10 @@ export default function CommandPalette({ toggleTheme }) {
   const commands = useMemo(
     () => [
       { id: "home", label: "Go to Home", icon: Home, run: () => scrollTo("home") },
+      { id: "projects", label: "Go to Work", icon: Briefcase, run: () => scrollTo("projects") },
       { id: "about", label: "Go to About", icon: User, run: () => scrollTo("about") },
       { id: "skills", label: "Go to Skills", icon: Code2, run: () => scrollTo("skills") },
-      { id: "projects", label: "Go to Projects", icon: Briefcase, run: () => scrollTo("projects") },
-      { id: "certificates", label: "Go to Certificates", icon: Award, run: () => scrollTo("certificates") },
+      { id: "certificates", label: "Go to Notes", icon: Award, run: () => scrollTo("certificates") },
       { id: "github", label: "Open GitHub", icon: FaGithub, run: () => window.open(portfolio.github, "_blank") },
       { id: "linkedin", label: "Open LinkedIn", icon: FaLinkedin, run: () => window.open(portfolio.linkedin, "_blank") },
       {
@@ -85,27 +84,23 @@ export default function CommandPalette({ toggleTheme }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[15vh]"
+          className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[18vh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
+          <button type="button" className="absolute inset-0 bg-black/55" aria-label="Close command palette" onClick={() => setOpen(false)} />
           <motion.div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          />
-          <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-edge-strong bg-elevated shadow-2xl"
+            className="relative z-10 w-full max-w-lg overflow-hidden border border-edge bg-bg"
           >
             <div className="flex items-center gap-3 border-b border-edge px-4 py-3">
-              <Sparkles size={16} className="text-accent" />
               <input
                 autoFocus
                 value={query}
@@ -114,10 +109,10 @@ export default function CommandPalette({ toggleTheme }) {
                   setHighlighted(0);
                 }}
                 onKeyDown={handleKey}
-                placeholder="Type a command…"
+                placeholder="Jump to…"
                 className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
               />
-              <kbd className="rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-ink-faint">esc</kbd>
+              <kbd className="font-mono text-[10px] text-ink-faint">esc</kbd>
             </div>
             <ul className="max-h-72 overflow-y-auto p-2">
               {filtered.length === 0 && (
@@ -131,11 +126,11 @@ export default function CommandPalette({ toggleTheme }) {
                       cmd.run();
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm ${
                       highlighted === i ? "bg-elevated-2 text-ink" : "text-ink-muted"
                     }`}
                   >
-                    <cmd.icon size={15} />
+                    <cmd.icon size={14} />
                     {cmd.label}
                   </button>
                 </li>

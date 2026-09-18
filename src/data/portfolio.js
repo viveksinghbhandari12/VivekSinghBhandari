@@ -3,14 +3,15 @@
 // no need to touch any component.
 
 export const portfolio = {
-  name: "Vivek Bhandari",
+  name: "Vivek Singh Bhandari",
+  shortName: "Vivek Bhandari",
   initials: "VB",
-  role: "Full Stack Developer",
+  role: "Full-Stack Developer",
   location: "India",
-  tagline: "I build things for the web.",
+  tagline: "I build modern web applications from interface to backend.",
   summary:
-    "I build responsive web applications with React, Node.js and MySQL, while sharpening my problem-solving skills through DSA and LeetCode.",
-  availability: "Available for opportunities",
+    "Recently graduated in Computer Applications. I design and ship full-stack products with React, Node.js, Express and MySQL.",
+  availability: "Open to full-stack roles",
   email: import.meta.env.VITE_EMAIL || "viveksinghbhandari12@gmail.com",
   github: import.meta.env.VITE_GITHUB_URL || "https://github.com/viveksinghbhandari12",
   githubUsername: import.meta.env.VITE_GITHUB_USERNAME || "viveksinghbhandari12",
@@ -25,49 +26,40 @@ export const portfolio = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "GitHub", href: "#github" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#projects", index: "01" },
+  { label: "About", href: "#about", index: "02" },
+  { label: "Skills", href: "#skills", index: "03" },
+  { label: "Journey", href: "#experience", index: "04" },
+  { label: "Notes", href: "#certificates", index: "05" },
+  { label: "GitHub", href: "#github", index: "06" },
+  { label: "Contact", href: "#contact", index: "07" },
 ];
 
 export const about = {
   intro:
-    "I'm a recent graduate who writes full-stack JavaScript for a living — and for fun. Most days that means shipping a React interface in the morning and untangling a MySQL query in the afternoon.",
+    "BCA graduate. Full-stack developer. I like building products that have a real checkout, a real database, and a UI someone can actually use.",
   paragraphs: [
-    "My path into development started with curiosity about how the websites I used every day were actually built. That curiosity turned into a degree, a stack of side projects, and a habit of reading source code for fun.",
-    "I care about writing code that's easy for the next person (often future me) to understand. That means clear naming, small functions, and tests where they earn their keep — not process for its own sake.",
-    "Outside of feature work, I spend time on data structures and algorithms. It's the part of the job that feels the most like solving a puzzle, and it's made me a noticeably better engineer at everything else.",
+    "I started by taking apart the websites I used every day. That turned into a degree, then into shipping complete applications — storefronts, document tools, and hiring products — instead of isolated tutorials.",
+    "I care about code the next person can read. Clear names, small surfaces, and solving the boring reliability problems: auth, payments, file handling, inventory.",
+    "Football captain in college. Same habits I bring to a team: show up prepared, talk clearly, finish the match.",
   ],
   goals:
-    "Right now I'm looking for a full-stack or backend-leaning role where I can keep building real products and keep getting sharper at DSA alongside people who'll push me.",
+    "Looking for a full-stack or backend-leaning role where I can keep shipping products and keep getting sharper at DSA.",
   achievements: [
     {
       title: "Captain, college football team",
       description:
-        "Led the team through match strategy, training, and morale — the same discipline and teamwork I bring to shipping code with others.",
+        "Match strategy, training, and morale — the same discipline I use when shipping with other people.",
     },
   ],
   focusAreas: [
     {
-      title: "Full-stack development",
-      description: "React on the front end, Node/Express on the back, MySQL underneath.",
+      title: "Product engineering",
+      description: "React interfaces, Node/Express APIs, MySQL underneath.",
     },
     {
       title: "Problem solving",
-      description: "Daily DSA practice — arrays to graphs to dynamic programming.",
-    },
-    {
-      title: "Clean interfaces",
-      description: "Accessible, responsive UI that holds up on a 6-inch screen and a 27-inch monitor.",
-    },
-    {
-      title: "Continuous learning",
-      description: "Reading source, shipping small tools, and revisiting fundamentals often.",
+      description: "Daily DSA — arrays through graphs and dynamic programming.",
     },
   ],
 };

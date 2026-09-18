@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Loader2, Mail, Send } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Loader2 } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import Button from "./ui/Button";
 import Reveal from "./ui/Reveal";
-import SectionHeading from "./ui/SectionHeading";
+import TextLink from "./ui/TextLink";
 
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || "";
 
 export default function Contact() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [state, setState] = useState("idle"); // idle | loading | success | error
+  const [state, setState] = useState("idle");
 
   function validate() {
     const next = {};
@@ -28,8 +27,6 @@ export default function Contact() {
     if (!validate()) return;
 
     if (!FORM_ENDPOINT) {
-      // No backend/service configured — be honest about it instead of
-      // pretending the message was sent.
       setState("error");
       return;
     }
@@ -50,23 +47,38 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 md:py-32">
-      <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <Reveal>
-            <SectionHeading
-              title="Let's build something together."
-              description="Have a role, a project, or just a question about something I've built? I read everything that comes through here."
-            />
-            <div className="flex flex-col gap-4">
-              <ContactLink href={`mailto:${portfolio.email}`} icon={Mail} label={portfolio.email} />
-              <ContactLink href={portfolio.github} icon={FaGithub} label="GitHub" />
-              <ContactLink href={portfolio.linkedin} icon={FaLinkedin} label="LinkedIn" />
+    <section id="contact" className="border-t border-edge py-24 md:py-32">
+      <div className="container-wide">
+        <Reveal>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-faint">
+            <span className="text-accent">07</span> / Contact
+          </p>
+          <h2 className="mt-4 max-w-[10ch] font-display text-[clamp(3.2rem,10vw,7.5rem)] leading-[0.88] tracking-[-0.03em] text-ink">
+            Let’s build
+            <br />
+            <span className="italic">something.</span>
+          </h2>
+          <p className="mt-8 max-w-md text-lg text-ink-muted">
+            Have an idea, an opportunity, or a role in mind?
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-16 lg:grid-cols-[1fr_1.1fr]">
+          <Reveal className="space-y-6">
+            <TextLink href={`mailto:${portfolio.email}`} external={false}>
+              Email me
+            </TextLink>
+            <div className="flex flex-col gap-3 font-mono text-sm text-ink-muted">
+              <a className="focus-ring link-line w-fit" href={`mailto:${portfolio.email}`}>
+                {portfolio.email}
+              </a>
+              <TextLink href={portfolio.github}>GitHub</TextLink>
+              <TextLink href={portfolio.linkedin}>LinkedIn</TextLink>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-edge bg-elevated p-6 md:p-8">
+          <Reveal delay={0.08}>
+            <form onSubmit={handleSubmit} noValidate className="border-t border-edge pt-8">
               <Field
                 label="Name"
                 name="name"
@@ -92,47 +104,33 @@ export default function Contact() {
                 error={errors.message}
               />
 
-              <Button type="submit" variant="primary" className="mt-2 w-full" disabled={state === "loading"}>
+              <Button type="submit" variant="primary" disabled={state === "loading"} arrow={state !== "loading"}>
                 {state === "loading" ? (
                   <>
-                    <Loader2 size={16} className="animate-spin" /> Sending…
+                    <Loader2 size={14} className="animate-spin" /> Sending
                   </>
                 ) : (
-                  <>
-                    <Send size={15} /> Send message
-                  </>
+                  "Send"
                 )}
               </Button>
 
               {state === "success" && (
-                <motion.p
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 text-sm text-cyan"
-                >
-                  Message sent — thanks for reaching out. I'll reply by email soon.
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-ink-muted">
+                  Message sent. I’ll reply by email.
                 </motion.p>
               )}
               {state === "error" && !FORM_ENDPOINT && (
-                <motion.p
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 text-sm text-ink-muted"
-                >
-                  This form isn't wired to a backend yet — please reach out directly at{" "}
-                  <a href={`mailto:${portfolio.email}`} className="font-medium text-accent hover:underline">
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-ink-muted">
+                  The form isn’t wired yet — email{" "}
+                  <a href={`mailto:${portfolio.email}`} className="text-accent link-line">
                     {portfolio.email}
                   </a>
                   .
                 </motion.p>
               )}
               {state === "error" && FORM_ENDPOINT && (
-                <motion.p
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 text-sm text-red-400"
-                >
-                  Something went wrong sending your message. Try emailing {portfolio.email} directly.
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 text-sm text-ink-muted">
+                  Couldn’t send that. Try emailing {portfolio.email} directly.
                 </motion.p>
               )}
             </form>
@@ -143,25 +141,11 @@ export default function Contact() {
   );
 }
 
-function ContactLink({ href, icon: Icon, label }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="focus-ring group flex items-center gap-3 rounded-xl border border-edge bg-elevated px-5 py-4 text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
-    >
-      <Icon size={18} className="text-accent" />
-      <span className="text-sm">{label}</span>
-    </a>
-  );
-}
-
 function Field({ label, name, value, onChange, error, as = "input", ...rest }) {
   const Tag = as;
   return (
-    <div className="mb-5">
-      <label htmlFor={name} className="mb-2 block text-sm text-ink-muted">
+    <div className="mb-8">
+      <label htmlFor={name} className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint">
         {label}
       </label>
       <Tag
@@ -171,11 +155,11 @@ function Field({ label, name, value, onChange, error, as = "input", ...rest }) {
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="focus-ring w-full rounded-lg border border-edge bg-bg px-4 py-2.5 text-sm text-ink placeholder:text-ink-faint"
+        className="focus-ring w-full border-0 border-b border-edge bg-transparent px-0 py-2 text-sm text-ink placeholder:text-ink-faint"
         {...rest}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-1.5 text-xs text-red-400">
+        <p id={`${name}-error`} className="mt-1.5 text-xs text-ink-muted">
           {error}
         </p>
       )}

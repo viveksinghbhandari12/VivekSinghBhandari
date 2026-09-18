@@ -1,73 +1,62 @@
-import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import Reveal from "./ui/Reveal";
+import TextLink from "./ui/TextLink";
 
-export default function ProjectCard({ project, onOpen, delay = 0 }) {
+export default function ProjectCard({ project, index, variant = "image-right", onOpen }) {
+  const reduced = useReducedMotion();
+  const featured = variant === "featured";
+  const imageLeft = variant === "image-left";
+
   return (
-    <Reveal
-      delay={delay}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-edge bg-elevated transition-colors hover:border-accent/50"
-    >
-      <button
-        onClick={() => onOpen(project)}
-        className="focus-ring relative aspect-[16/10] overflow-hidden"
-        aria-label={`View details for ${project.name}`}
-      >
-        <img
-          src={project.image}
-          alt={`${project.name} preview`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </button>
-
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg text-ink">{project.name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
-          {project.tagline}
+    <Reveal className="border-t border-edge py-12 md:py-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
+          <span className="text-accent">{index}</span>
+          {project.featured ? " / Featured project" : ` / ${project.name}`}
         </p>
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          className="focus-ring link-line font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+        >
+          Details
+        </button>
+      </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 3).map((t) => (
-            <span
-              key={t}
-              className="rounded-full border border-edge px-2.5 py-1 text-[11px] text-ink-faint"
-            >
-              {t}
-            </span>
-          ))}
+      <div
+        className={`mt-6 grid gap-8 lg:gap-14 ${
+          featured ? "" : "lg:grid-cols-2 lg:items-center"
+        }`}
+      >
+        <div className={featured ? "" : imageLeft ? "lg:order-1" : "lg:order-2"}>
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            aria-label={`View details for ${project.name}`}
+            className="focus-ring group relative block w-full overflow-hidden bg-elevated"
+          >
+            <img
+              src={project.image}
+              alt={`${project.name} preview`}
+              loading="lazy"
+              className={`w-full object-cover transition-transform duration-700 ease-out ${
+                featured ? "aspect-[16/9]" : "aspect-[16/10]"
+              } ${reduced ? "" : "group-hover:scale-[1.03]"}`}
+            />
+          </button>
         </div>
 
-        <div className="mt-5 flex items-center gap-4 border-t border-edge pt-4">
-          <button
-            onClick={() => onOpen(project)}
-            className="focus-ring text-sm font-medium text-ink transition-colors hover:text-accent"
-          >
-            View details
-          </button>
-          <div className="ml-auto flex items-center gap-3">
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name} live demo`}
-                className="focus-ring text-ink-faint transition-colors hover:text-ink"
-              >
-                <ArrowUpRight size={16} />
-              </a>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name} source code`}
-                className="focus-ring text-ink-faint transition-colors hover:text-ink"
-              >
-                <FaGithub size={16} />
-              </a>
-            )}
+        <div className={featured ? "mt-2 max-w-2xl" : imageLeft ? "lg:order-2" : "lg:order-1"}>
+          <h3 className="font-display text-4xl tracking-tight text-ink md:text-6xl">
+            {project.name}
+          </h3>
+          <p className="mt-4 max-w-lg leading-relaxed text-ink-muted">{project.tagline}</p>
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+            {project.tech.join(" · ")}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            {project.demo ? <TextLink href={project.demo}>Live</TextLink> : null}
+            {project.github ? <TextLink href={project.github}>GitHub</TextLink> : null}
           </div>
         </div>
       </div>

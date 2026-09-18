@@ -30,7 +30,7 @@ export const skillGroups = [
     title: "Database",
     skills: [
       { name: "MySQL", icon: "mysql", description: "Relational schema design and queries." },
-      { name: "MONGODB",icon: "mongo",description: "NoSQL database design, document modeling, and data management."},
+      { name: "MongoDB", icon: "mongo", description: "NoSQL database design, document modeling, and data management." },
       ],
   },
   {
@@ -41,6 +41,7 @@ export const skillGroups = [
       { name: "GitHub", icon: "github", description: "Collaboration, issues, actions." },
       { name: "VS Code", icon: "vscode", description: "Daily driver editor." },
       { name: "Postman", icon: "postman", description: "API testing and documentation." },
+      { name: "Vercel", icon: "github", description: "Frontend deploys and previews." },
     ],
   },
   {

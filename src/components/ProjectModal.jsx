@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { X } from "lucide-react";
+import TextLink from "./ui/TextLink";
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null);
@@ -22,115 +22,70 @@ export default function ProjectModal({ project, onClose }) {
     <AnimatePresence>
       {project && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <motion.div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          />
+          <button type="button" className="absolute inset-0 bg-black/60" aria-label="Close project details" onClick={onClose} />
 
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-edge-strong bg-elevated shadow-2xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-edge bg-bg"
           >
-            <div className="relative aspect-[16/9]">
-              <img
-                src={project.image}
-                alt={`${project.name} preview`}
-                className="h-full w-full object-cover"
-              />
+            <div className="relative aspect-[16/8]">
+              <img src={project.image} alt={`${project.name} preview`} className="h-full w-full object-cover" />
               <button
                 ref={closeRef}
                 onClick={onClose}
                 aria-label="Close project details"
-                className="focus-ring absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                className="focus-ring absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center bg-bg/80 text-ink"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
 
-            <div className="p-6 md:p-8">
-              <h3 id="project-modal-title" className="font-display text-2xl text-ink">
+            <div className="p-6 md:p-10">
+              <h3 id="project-modal-title" className="font-display text-4xl text-ink">
                 {project.name}
               </h3>
-              <p className="mt-2 text-ink-muted">{project.description}</p>
+              <p className="mt-3 max-w-2xl text-ink-muted">{project.description}</p>
+              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+                {project.tech.join(" · ")}
+              </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-edge px-3 py-1 text-xs text-ink-muted"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-7 grid gap-6 sm:grid-cols-2">
+              <div className="mt-10 grid gap-8 sm:grid-cols-2">
                 <div>
-                  <h4 className="font-mono text-xs text-ink-faint">Problem</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {project.problem}
-                  </p>
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Problem</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{project.problem}</p>
                 </div>
                 <div>
-                  <h4 className="font-mono text-xs text-ink-faint">Features</h4>
-                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink-muted">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Challenge</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{project.challenges}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Solution</h4>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{project.solutions}</p>
+                </div>
+                <div>
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">Features</h4>
+                  <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-ink-muted">
                     {project.features.map((f) => (
-                      <li key={f} className="flex gap-2">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                        {f}
-                      </li>
+                      <li key={f}>{f}</li>
                     ))}
                   </ul>
                 </div>
-                <div>
-                  <h4 className="font-mono text-xs text-ink-faint">Challenge</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {project.challenges}
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-mono text-xs text-ink-faint">Solution</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {project.solutions}
-                  </p>
-                </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3 border-t border-edge pt-6">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-2 rounded-full border border-edge-strong px-5 py-2.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <FaGithub size={15} /> View code
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-white transition-colors hover:bg-accent-strong"
-                  >
-                    <ExternalLink size={15} /> Live demo
-                  </a>
-                )}
+              <div className="mt-10 flex flex-wrap gap-6 border-t border-edge pt-6">
+                {project.github && <TextLink href={project.github}>GitHub</TextLink>}
+                {project.demo && <TextLink href={project.demo}>Live</TextLink>}
               </div>
             </div>
           </motion.div>
