@@ -24,8 +24,20 @@ export default function CommandPalette({ toggleTheme }) {
       { id: "projects", label: "Go to Work", icon: Briefcase, run: () => scrollTo("projects") },
       { id: "about", label: "Go to About", icon: User, run: () => scrollTo("about") },
       { id: "skills", label: "Go to Skills", icon: Code2, run: () => scrollTo("skills") },
+      {
+        id: "work-experience",
+        label: "Go to Experience (Heptley)",
+        icon: Briefcase,
+        run: () => scrollTo("work-experience"),
+      },
       { id: "certificates", label: "Go to Notes", icon: Award, run: () => scrollTo("certificates") },
-      { id: "github", label: "Open GitHub", icon: FaGithub, run: () => window.open(portfolio.github, "_blank") },
+      {
+        id: "github-section",
+        label: "Go to GitHub Activity",
+        icon: FaGithub,
+        run: () => scrollTo("github"),
+      },
+      { id: "github", label: "Open GitHub Profile", icon: FaGithub, run: () => window.open(portfolio.github, "_blank") },
       { id: "linkedin", label: "Open LinkedIn", icon: FaLinkedin, run: () => window.open(portfolio.linkedin, "_blank") },
       {
         id: "resume",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { Check, Copy, Loader2 } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import Button from "./ui/Button";
 import Reveal from "./ui/Reveal";
@@ -12,6 +12,17 @@ export default function Contact() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle");
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(portfolio.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard blocked
+    }
+  }
 
   function validate() {
     const next = {};
@@ -69,9 +80,29 @@ export default function Contact() {
               Email me
             </TextLink>
             <div className="flex flex-col gap-3 font-mono text-sm text-ink-muted">
-              <a className="focus-ring link-line w-fit" href={`mailto:${portfolio.email}`}>
-                {portfolio.email}
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a className="focus-ring link-line w-fit" href={`mailto:${portfolio.email}`}>
+                  {portfolio.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="focus-ring inline-flex items-center gap-1.5 border border-edge bg-elevated px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted transition-colors hover:border-accent hover:text-ink"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={11} className="text-accent" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={11} />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
               <TextLink href={portfolio.github}>GitHub</TextLink>
               <TextLink href={portfolio.linkedin}>LinkedIn</TextLink>
             </div>

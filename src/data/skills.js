@@ -11,6 +11,7 @@ export const skillGroups = [
       { name: "CSS", icon: "css", description: "Layout, animation, responsive design." },
       { name: "JavaScript", icon: "javascript", description: "ES2022+, comfortable without a framework." },
       { name: "React", icon: "react", description: "Hooks, context, component architecture." },
+      { name: "Next.js", icon: "nextjs", description: "Production React apps, CRM views, and routing." },
       { name: "Vite", icon: "vite", description: "Fast local dev and optimized builds." },
       { name: "Tailwind CSS", icon: "tailwind", description: "Utility-first styling at speed." },
       { name: "Framer Motion", icon: "motion", description: "React Library for animation and visuals" },

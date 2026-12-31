@@ -20,8 +20,8 @@ export const portfolio = {
     "https://www.linkedin.com/in/vivek-bhandari-4b24592b2/",
   leetcode:
     import.meta.env.VITE_LEETCODE_URL ||
-    "https://leetcode.com/u/vicky_bhandari_2005/",
-  leetcodeUsername: import.meta.env.VITE_LEETCODE_USERNAME || "vicky_bhandari_2005",
+    "https://leetcode.com/u/vivek_bhandari_05/",
+  leetcodeUsername: import.meta.env.VITE_LEETCODE_USERNAME || "vivek_bhandari_05",
   resume: import.meta.env.VITE_RESUME_URL || "",
 };
 
@@ -29,7 +29,7 @@ export const navLinks = [
   { label: "Work", href: "#projects", index: "01" },
   { label: "About", href: "#about", index: "02" },
   { label: "Skills", href: "#skills", index: "03" },
-  { label: "Journey", href: "#experience", index: "04" },
+  { label: "Experience", href: "#work-experience", index: "04" },
   { label: "Notes", href: "#certificates", index: "05" },
   { label: "GitHub", href: "#github", index: "06" },
   { label: "Contact", href: "#contact", index: "07" },

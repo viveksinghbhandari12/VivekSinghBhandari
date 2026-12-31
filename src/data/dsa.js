@@ -1,12 +1,20 @@
-// LeetCode's public API doesn't offer stable CORS-friendly access, so these
-// numbers are configured by hand rather than invented. Update them from your
-// LeetCode profile whenever you want the section to reflect current progress.
-
+// Snapshot fetched directly from LeetCode (@vivek_bhandari_05) used as
+// immediate initial state and fallback when the public proxy rate-limits.
 export const dsaStats = {
-  totalSolved: 0,
-  easy: 0,
-  medium: 0,
+  totalSolved: 35,
+  easy: 29,
+  medium: 6,
   hard: 0,
+  streak: 12,
+  totalActiveDays: 27,
+  acceptedSubmissions: 54,
+  totalSubmissions: 73,
+  totals: {
+    all: 4157,
+    easy: 983,
+    medium: 2168,
+    hard: 1006,
+  },
   currentFocus: "Graphs and dynamic programming",
 };
 

@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import WorkExperience from "./components/WorkExperience";
 import Experience from "./components/Experience";
 import Certificates from "./components/Certificates";
 import GitHubSection from "./components/GitHubSection";
@@ -28,6 +29,7 @@ export default function App() {
         <Projects />
         <About />
         <Skills />
+        <WorkExperience />
         <Experience />
         <LeetCode />
         <Certificates />

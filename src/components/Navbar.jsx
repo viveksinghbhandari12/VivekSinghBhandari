@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X, Moon, Sun, Search } from "lucide-react";
 import { navLinks, portfolio } from "../data/portfolio";
 import { useActiveSection } from "../hooks/useActiveSection";
 
@@ -62,6 +62,18 @@ export default function Navbar({ theme, toggleTheme }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))
+            }
+            aria-label="Open command palette"
+            className="focus-ring hidden items-center gap-2 border border-edge bg-elevated/60 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint transition-colors hover:border-edge-strong hover:text-ink sm:inline-flex"
+          >
+            <Search size={12} />
+            <span>Jump</span>
+            <kbd className="border-l border-edge pl-2 text-[9px] text-ink-muted">⌘K</kbd>
+          </button>
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           <button
             aria-label={open ? "Close menu" : "Open menu"}
